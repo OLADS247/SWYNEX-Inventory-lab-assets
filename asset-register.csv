@@ -1,0 +1,4 @@
+asset_id,owner,owner_data_type,ownership_status,related_event_count,services_observed,asset_id_source,owner_source
+LAB-01,IT Operations Team,SYNTHETIC EXAMPLE,Synthetic owner example - not verified,8,Consultation; Installation,Supplied practice-data.csv,synthetic-asset-ownership.csv
+LAB-02,Infrastructure Team,SYNTHETIC EXAMPLE,Synthetic owner example - not verified,10,Consultation; Installation; Repair,Supplied practice-data.csv,synthetic-asset-ownership.csv
+LAB-03,Security Operations Team,SYNTHETIC EXAMPLE,Synthetic owner example - not verified,6,Installation; Repair,Supplied practice-data.csv,synthetic-asset-ownership.csv
