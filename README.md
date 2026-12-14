@@ -1,18 +1,17 @@
-
 # SWYNEX Technologies — Task 01: Inventory Lab Assets
 
 ## Project Overview
 
 This project was completed as part of the SWYNEX Technologies Cyber Security Internship.
 
-The objective is to inspect a supplied synthetic practice dataset, identify unique lab assets, document their observed services and event counts, and produce a structured asset register.
+The objective is to inspect the supplied synthetic practice dataset, identify unique lab assets, document their observed services and event counts, and produce a structured asset register.
 
 ## Project Objectives
 
 - Identify all unique assets in the supplied dataset.
 - Record the services associated with each asset.
 - Calculate the number of events recorded per asset.
-- Include clearly labelled synthetic ownership examples.
+- Include clearly labelled synthetic ownership examples because ownership was not included in the source.
 - Validate the resulting asset register.
 - Maintain traceability between original inputs and generated output.
 
@@ -20,9 +19,9 @@ The objective is to inspect a supplied synthetic practice dataset, identify uniq
 
 | File | Description |
 |---|---|
-| `practice-data (2).csv` | Original supplied practice dataset |
+| `practice-data.csv` | Original supplied practice dataset |
 | `synthetic-asset-ownership.csv` | Supplemental synthetic ownership examples |
-| `asset-register.csv` | Final generated asset register |
+| `asset-register.csv` | Generated asset register |
 | `build_register.py` | Python script used to generate the register |
 | `validation-evidence.md` | Validation cases and results |
 | `workflow.md` | Original-to-output processing workflow |
@@ -31,13 +30,16 @@ The objective is to inspect a supplied synthetic practice dataset, identify uniq
 
 ## Dataset Summary
 
-The supplied dataset contains:
+The supplied dataset contains 24 event records and 6 columns:
 
-- 24 event records.
-- 3 unique lab assets.
-- 6 columns: `event_id`, `asset`, `service`, `severity`, `event_type`, and `decision`.
+- `event_id`
+- `asset`
+- `service`
+- `severity`
+- `event_type`
+- `decision`
 
-Identified assets:
+The three unique assets and their event counts are:
 
 | Asset ID | Event Count |
 |---|---:|
@@ -49,11 +51,9 @@ Identified assets:
 
 The original dataset does not contain asset ownership information.
 
-To demonstrate how ownership information can be incorporated, a supplemental file named `synthetic-asset-ownership.csv` was created.
+The supplemental file `synthetic-asset-ownership.csv` contains illustrative ownership examples added to demonstrate how ownership information can be represented in an asset register.
 
-All ownership entries are explicitly labelled `SYNTHETIC EXAMPLE`.
-
-These entries are illustrative only. They are not verified owners or official SWYNEX asset records.
+Every supplemental ownership entry is labelled `SYNTHETIC EXAMPLE`. These are not verified owners and must not be represented as actual SWYNEX asset ownership records.
 
 ## Requirements
 
@@ -66,9 +66,9 @@ Install the dependency:
 pip install -r requirements.txt
 ```
 
-## How to Run
+## How to Reproduce
 
-Keep all project files in the same directory.
+Keep the input CSV, ownership CSV, and Python script in the same directory.
 
 Run:
 
@@ -76,39 +76,31 @@ Run:
 python build_register.py
 ```
 
-The script processes the supplied practice dataset and synthetic ownership file, performs validation checks, and generates:
-
-`asset-register.csv`
+The script validates the inputs and generates `asset-register.csv`.
 
 ## Validation
 
-Six validation checks were documented:
+Six validation checks are implemented in the script and documented in `validation-evidence.md`:
 
 1. Required source columns.
-2. Distinct asset extraction.
+2. Missing values in required source and ownership fields.
 3. Duplicate event IDs.
-4. Missing source values.
-5. Synthetic owner mapping.
-6. Explicit synthetic data labelling.
-
-All six documented checks passed.
-
-See `validation-evidence.md` for details.
+4. Unique asset extraction and event/service summary.
+5. One-to-one match between assets and supplemental ownership examples.
+6. Explicit synthetic labelling of every supplemental owner.
 
 ## Scope and Limitations
 
-- This exercise uses only the supplied synthetic practice dataset.
+- This exercise uses the supplied synthetic practice dataset.
 - No production systems were accessed.
 - No credentials or personal information were collected.
-- Ownership information was not available in the original dataset.
-- Synthetic ownership examples must not be treated as verified organizational records.
-- The asset register reflects only information available in the practice dataset.
+- Actual ownership information was not supplied.
+- Synthetic ownership examples are illustrative only and are not verified organizational records.
+- The register reflects only the information available in the practice dataset and the clearly labelled supplemental examples.
 
 ## Conclusion
 
-The exercise successfully produced a structured asset register containing three unique lab assets, their observed services, event counts, and clearly identified synthetic ownership examples.
-
-The processing script and supporting documentation make the workflow reproducible.
+The project produces a reproducible asset register for the three lab assets found in the supplied dataset. It records event counts and observed services while keeping supplemental synthetic ownership information clearly distinguished from source data.
 
 **Project:** SWYNEX Cyber Security Internship — Task 01  
 **Task:** Inventory Lab Assets
